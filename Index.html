@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Ojek Online</title>
+    <style>
+        * {
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #E5FAFF;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  margin: 0;
+  padding: 40px 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  background: #fff;
+  padding: 25px 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: left;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #23A4C4;
+}
+
+label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.input,
+.form-select {
+  height: 38px;
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.input:focus,
+.form-select:focus {
+  border-color: #23A4C4;
+  outline: none;
+  box-shadow: 0 0 4px rgba(35,164,196,0.4);
+}
+
+.btn {
+  background-color: #23A4C4;
+  border: none;
+  border-radius: 6px;
+  height: 42px;
+  width: 100%;
+  color: #fff;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #1a7f96;
+}
+
+.hasil {
+  margin-top: 25px;
+  background: #f9f9f9;
+  padding: 18px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  line-height: 1.6;
+}
+
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>batok</h2>
+    <form method="POST">
+        <label>Nama :</label><br>
+        <input class="input" type="text" name="nama" placeholder="Masukkan Nama" required><br><br>
+        <label>No HP :</label><br>
+        <input class="input" type="number" name="nohp" placeholder="Masukkan Nomor Telepon" required><br><br>
+        <label>Jarak Tempuh (KM) :</label><br>
+        <input class="input" type="number" name="jarak" placeholder="Masukkan Jarak Tempuh" required><br><br>
+        <label>Layanan :</label><br>
+        <select class="form-select" name="layanan" required>
+            <option value="">Pilih Layanan</option>
+            <option value="GoRide Regular">GoRide Regular</option>
+            <option value="GoRide Prioritas">GoRide Prioritas</option>
+            <option value="GoCar">GoCar</option>
+            <option value="GoCar XL">GoCar XL</option>
+            <option value="GoFood">GoFood</option>
+        </select><br><br>
+        <label>Voucher :</label><br>
+            <select class="form-select" name="voucher">
+                <option value="">voucher</option>
+                <option value="Hemat10">Hemat10</option>
+                <option value="Hemat20">Hemat20</option>
+                <option value="Hemat30">Hemat30</option>
+            </select><br><br>
+        <label>Metode Pembayaran :</label><br>
+        <select class="form-select" name="pembayaran" required>
+            <option value="">Pilih Pembayaran</option>
+            <option value="EWallet">E-Wallet</option>
+            <option value="TransferBank">Transfer Bank</option>
+            <option value="Cash">Cash</option>
+        </select><br><br>
+        <button type="submit" name="hitung" class="btn">Hitung Transaksi</button>
+    </form>
+
+    <?php
+    if($hasil != ""){
+        echo "<div class='hasil'>$hasil</div>";
+    }
+    ?>
+</div>
+</body>
+</html>
